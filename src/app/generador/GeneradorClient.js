@@ -64,7 +64,7 @@ export default function GeneradorClient({ juegos, charada }) {
       </div>
       <p className="text-cream/70 max-w-2xl">
         Elige cómo quieres construir tu jugada. Recuerda: los números no aumentan tu probabilidad
-        de ganar, pero el modo "poco jugados" mejora tu premio esperado si llegas a ganar.
+        de ganar, pero el modo "poco jugados" puede reducir la posibilidad de compartir premio si llegas a acertar.
       </p>
 
       <div className="mt-8 card p-6">
@@ -134,7 +134,7 @@ export default function GeneradorClient({ juegos, charada }) {
           <div className="mt-5 text-xs text-cream/70 bg-ink-lighter/50 rounded-md p-3 border border-cream/10">
             <strong className="text-gold-light">Por qué tiene sentido:</strong> la gente juega
             mucho cumpleaños, fechas y patrones. Si juegas números que casi nadie juega y ganas,
-            compartes el premio con menos gente. Probabilidad de ganar igual, valor esperado mayor.
+            compartes el premio con menos gente. Probabilidad de ganar igual; posible premio compartido menor si aciertas.
           </div>
         )}
 

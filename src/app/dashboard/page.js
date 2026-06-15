@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { createClient } from '@/lib/supabase-browser';
 
 const REDES = [
@@ -97,7 +98,6 @@ export default function DashboardPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ userId, accion }),
       });
-      const data = await resp.json();
       if (resp.ok) {
         setRecompensas((prev) => [...prev, accion]);
         setMensajeRecompensa('Ganaste 1 dia Premium gratis!');
@@ -292,7 +292,13 @@ export default function DashboardPage() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {CIUDADES.map((c) => (
             <div key={c.nombre} className="relative rounded-xl overflow-hidden group h-48">
-              <img src={c.img} alt={c.nombre} className="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+              <Image
+                src={c.img}
+                alt={c.nombre}
+                fill
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                className="object-cover group-hover:scale-110 transition duration-500"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-4">
                 <div className="font-display text-xl text-white font-bold">{c.nombre}</div>

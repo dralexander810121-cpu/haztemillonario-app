@@ -4,18 +4,28 @@
 
 import Stripe from 'stripe';
 
-if (!process.env.STRIPE_SECRET_KEY) {
-  console.warn('⚠️  STRIPE_SECRET_KEY no está configurada');
-}
+let stripeClient;
 
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
-  apiVersion: '2024-06-20',
-  typescript: false,
-  appInfo: {
-    name: 'HazteMillonario',
-    version: '1.0.0',
-  },
-});
+export function getStripe() {
+  const secretKey = process.env.STRIPE_SECRET_KEY;
+
+  if (!secretKey) {
+    throw new Error('STRIPE_SECRET_KEY no está configurada en el servidor');
+  }
+
+  if (!stripeClient) {
+    stripeClient = new Stripe(secretKey, {
+      apiVersion: '2024-06-20',
+      typescript: false,
+      appInfo: {
+        name: 'HazteMillonario',
+        version: '1.0.0',
+      },
+    });
+  }
+
+  return stripeClient;
+}
 
 // Mapa de los 4 planes con sus Price IDs
 // Estos IDs se pasan desde variables de entorno para poder cambiarlos

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
-import { stripe } from '@/lib/stripe';
+import { getStripe } from '@/lib/stripe';
 
 const supabaseAdmin = () => createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -10,6 +10,7 @@ const supabaseAdmin = () => createClient(
 
 export async function POST(request) {
   try {
+    const stripe = getStripe();
     const { userId, cantidad } = await request.json();
     if (!userId || !cantidad) return NextResponse.json({ error: 'Faltan datos' }, { status: 400 });
 

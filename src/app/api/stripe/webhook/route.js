@@ -1,6 +1,6 @@
 // src/app/api/stripe/webhook/route.js
 import { NextResponse } from 'next/server';
-import { stripe } from '@/lib/stripe';
+import { getStripe } from '@/lib/stripe';
 import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 
 const getSupabaseAdmin = () => {
@@ -12,6 +12,7 @@ const getSupabaseAdmin = () => {
 };
 
 export async function POST(request) {
+  const stripe = getStripe();
   const body = await request.text();
   const signature = request.headers.get('stripe-signature');
 

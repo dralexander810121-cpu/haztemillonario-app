@@ -76,9 +76,9 @@ export default function BonosPage() {
         body: JSON.stringify({ userId, cantidad: paquete.cantidad }),
       });
       const data = await resp.json();
-      if (data.url) window.location.href = data.url;
+      if (data.url) window.location.assign(data.url);
       else alert(data.error || 'Error al procesar');
-    } catch (err) {
+    } catch {
       alert('Error al conectar con el servidor');
     }
     setComprando(null);
@@ -107,7 +107,7 @@ export default function BonosPage() {
         .order('created_at', { ascending: false })
         .limit(10);
       setHistorial(hist || []);
-    } catch (err) {
+    } catch {
       alert('Error al jugar');
     }
     setJugando(false);

@@ -14,7 +14,7 @@ const PREVIEWS = [
   { emoji: '📊', titulo: 'Análisis histórico', desc: 'Números fríos, calientes, rachas y patrones de todos los sorteos' },
   { emoji: '🎲', titulo: 'Generador de combinaciones', desc: 'Genera jugadas aleatorias o basadas en frecuencias históricas' },
   { emoji: '🧩', titulo: 'Adivinanzas cubanas', desc: 'Cultura, tradición y diversión con las adivinanzas de la isla' },
-  { emoji: '🎁', titulo: '7 días gratis para ganar', desc: 'Comparte, valora y sigue nuestras redes para extender tu acceso' },
+  { emoji: '🎁', titulo: '7 días gratis para explorar', desc: 'Comparte, valora y sigue nuestras redes para extender tu acceso' },
 ];
 
 export default function LandingPage() {
@@ -129,7 +129,7 @@ export default function LandingPage() {
       <section className="max-w-3xl mx-auto px-4 md:px-8 py-16 text-center">
         <div className="card p-12 bg-gradient-to-br from-gold/10 to-wine/10 border-gold/30 glow">
           <div className="ornament mb-4 text-lg">◆ ◆ ◆</div>
-          <h2 className="font-display text-4xl md:text-5xl text-gold-light font-black">¿Listo para<br />hacerte millonario?</h2>
+          <h2 className="font-display text-4xl md:text-5xl text-gold-light font-black">¿Listo para<br />explorar tu suerte?</h2>
           <p className="text-cream/70 mt-4 text-lg">Únete gratis. 1 hora de acceso total. Sin tarjeta de crédito.</p>
           <Link href="/registro" className="inline-block mt-8 px-12 py-5 rounded-xl bg-gold text-ink font-black text-xl hover:bg-gold-light transition hover:scale-105 shadow-2xl">
             🎁 Crear mi cuenta gratis

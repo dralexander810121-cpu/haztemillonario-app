@@ -9,11 +9,12 @@
 // 5. El frontend redirige al usuario a esa URL.
 
 import { NextResponse } from 'next/server';
-import { stripe, PLANES } from '@/lib/stripe';
+import { getStripe, PLANES } from '@/lib/stripe';
 import { createClient } from '@/lib/supabase-server';
 
 export async function POST(request) {
   try {
+    const stripe = getStripe();
     const body = await request.json();
     const { planId } = body;
 

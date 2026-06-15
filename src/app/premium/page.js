@@ -76,7 +76,7 @@ export default function PremiumPage() {
       if (!user) {
         // Si no tiene sesión, lo llevamos a registrarse
         alert('Necesitas crear una cuenta primero.');
-        window.location.href = '/registro?plan=' + plan.t.toLowerCase().replace(' ', '_');
+        window.location.assign('/registro?plan=' + plan.t.toLowerCase().replace(' ', '_'));
         return;
       }
 
@@ -97,7 +97,7 @@ export default function PremiumPage() {
       }
 
       // Redirige al Checkout de Stripe
-      window.location.href = data.url;
+      window.location.assign(data.url);
     } catch (error) {
       console.error(error);
       alert('Error al procesar la suscripción. Intenta de nuevo.');
